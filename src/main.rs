@@ -3,10 +3,15 @@ mod db;
 mod handlers;
 mod models;
 mod routes;
+mod schema;
 
 #[tokio::main]
 async fn main() {
-    let app = Router::new().nest("/", routes::todo_routes());
+    dotenvy::dotenv().ok();
+    let db_pool = db::init_db_pool(); 
+    let app = Router::new()
+        .nest("/", routes::todo_routes())
+        .with_state(db_pool);
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
         .await

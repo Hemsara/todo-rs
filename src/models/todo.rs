@@ -1,6 +1,20 @@
-use serde::Serialize;
+use diesel::prelude::*;
+use serde::{Deserialize, Serialize};
+use crate::schema::todos;
 
-#[derive(Serialize)]
-pub struct MessageResponse {
-    pub message: String,
+#[derive(Queryable, Selectable, Serialize, Deserialize, Debug)]
+#[diesel(table_name = todos)]
+pub struct Todo {
+    pub id: i32,
+    pub title: String,
+    pub description: String,
+    pub completed: bool,
+}
+
+#[derive(Insertable, Deserialize)]
+#[diesel(table_name = todos)]
+pub struct NewTodo {
+    pub title: String,
+    pub description: String,
+    pub completed: bool,
 }
